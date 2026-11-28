@@ -54,7 +54,8 @@ streams the conversation both ways. Your agent hangs up by closing the socket.
 
 ## Quick start
 
-Needs Node.js 22.13+ and an Android 11+ phone with a SIM.
+Needs Node.js 22.13+ and an Android phone with a SIM. Call control supports Android 10+; call
+audio requires Android 11+ and Wireless debugging.
 
 ```bash
 git clone https://github.com/Manohar-k-Reddy/openline.git
@@ -69,11 +70,38 @@ On Windows, double-click `run-server.bat` instead. Then:
 2. Give the server a public address: `tailscale funnel --bg 8787` (or a Cloudflare Tunnel), and
    save it in **Settings**.
 3. Install the APK from [Releases](https://github.com/Manohar-k-Reddy/openline/releases) on the
-   phone, open **Connection** in the console and scan the QR code with the app.
-4. Create an API key in **Settings** and place a call.
+   phone. In the console, open **Connection**; in the app, set it as the default phone app and
+   scan the QR code.
+4. To enable call audio, turn on **Wireless debugging** in Android's Developer options. In the app,
+   tap **Set up** under **Call audio**, choose **Pair device with pairing code**, and enter Android's
+   pairing code in the app notification. Then allow the app to stay online in the background.
+   Pairing requires Wi-Fi. Android's debugging service listens on port 5555 until the phone
+   restarts; use a trusted network.
+5. Create an API key in **Settings** and place a call.
 
 The [Quickstart](https://manohar-k-reddy.github.io/openline/start/quickstart/) walks through every
 step.
+
+## Build and test
+
+Run the server tests and TypeScript build with Node.js 22.13+:
+
+```bash
+cd server
+npm ci
+npm test
+npm run build
+```
+
+Build the Android app and run its protocol tests with JDK 17+ and the Android SDK:
+
+```powershell
+cd android
+.\gradlew.bat :app:assembleDebug
+.\gradlew.bat :protocol:test
+```
+
+On macOS or Linux, use `./gradlew` instead of `.\gradlew.bat`.
 
 ## Repository
 
